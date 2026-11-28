@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# TerraBrush editor temp copies of its DLL
+addons/terrabrush/bin/~*
+# TerrainAutoPaint per-bake splatmap backups (git history keeps old versions)
+autopaint_backup/
