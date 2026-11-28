@@ -19,8 +19,18 @@
 [ext_resource type="Image" uid="uid://ckqgv20kqlgx7" path="res://scenes/world/world/World/Snow_-1_0.res" id="15_5lqci"]
 [ext_resource type="Image" uid="uid://bmajusurvxr3m" path="res://scenes/world/world/World/Splatmap_-1_1_0.res" id="15_48jbg"]
 [ext_resource type="Image" uid="uid://bffkgyge1si5f" path="res://scenes/world/world/World/Snow_-1_1.res" id="18_o5m2g"]
-[ext_resource type="Script" uid="uid://b8o1cls6d4uwg" path="res://scripts/terrain/terrain_auto_paint.gd" id="20_4bgtk"]
-[ext_resource type="Script" uid="uid://cm1ayhlqi1fqa" path="res://scripts/terrain/terrain_paint_rule.gd" id="21_iqs28"]
+[ext_resource type="Image" uid="uid://dtkwxrlejmvja" path="res://scenes/world/world/World/Heightmap_-1_2.res" id="20_smcwc"]
+[ext_resource type="Image" uid="uid://cy45bu3dmlrmj" path="res://scenes/world/world/World/Snow_-1_2.res" id="21_uiwfl"]
+[ext_resource type="Image" uid="uid://dqohqyls76chg" path="res://scenes/world/world/World/Splatmap_-1_2_0.res" id="22_fjkfy"]
+[ext_resource type="Image" uid="uid://5vtog1uttwff" path="res://scenes/world/world/World/Heightmap_0_2.res" id="23_2rn4g"]
+[ext_resource type="Image" uid="uid://yv4k3xiure84" path="res://scenes/world/world/World/Snow_0_2.res" id="24_oataq"]
+[ext_resource type="Image" uid="uid://v2fru6llmu6m" path="res://scenes/world/world/World/Splatmap_0_2_0.res" id="25_gtv62"]
+[ext_resource type="Image" uid="uid://juhongtemkeq" path="res://scenes/world/world/World/Heightmap_0_5.res" id="26_msim1"]
+[ext_resource type="Image" uid="uid://dpskwj7xkdwdx" path="res://scenes/world/world/World/Snow_0_5.res" id="27_4sify"]
+[ext_resource type="Image" uid="uid://c4rj8uvg1rvpi" path="res://scenes/world/world/World/Splatmap_0_5_0.res" id="28_j2iyk"]
+[ext_resource type="Image" uid="uid://dlqrhft5vy008" path="res://scenes/world/world/World/Heightmap_1_5.res" id="29_cn8kw"]
+[ext_resource type="Image" uid="uid://cadrtam432pu7" path="res://scenes/world/world/World/Snow_1_5.res" id="30_0o85a"]
+[ext_resource type="Image" uid="uid://b5ntfk0dr8ssp" path="res://scenes/world/world/World/Splatmap_1_5_0.res" id="31_djy5n"]
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_fjk63"]
 albedoTexture = ExtResource("5_fjk63")
@@ -33,8 +43,6 @@ albedoTexture = ExtResource("7_8rh2a")
 
 [sub_resource type="TextureSetsResource" id="TextureSetsResource_5c8le"]
 textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_fjk63"), SubResource("TextureSetResource_4bl2j"), SubResource("TextureSetResource_5c8le")])
-
-[sub_resource type="SnowResource" id="SnowResource_h20oo"]
 
 [sub_resource type="ZoneResource" id="ZoneResource_gxcqx"]
 heightMapImage = ExtResource("5_vwx1o")
@@ -59,23 +67,32 @@ heightMapImage = ExtResource("14_8yvs7")
 splatmapsImage = Array[Image]([ExtResource("15_48jbg")])
 snowImage = ExtResource("18_o5m2g")
 
+[sub_resource type="ZoneResource" id="ZoneResource_fm2fw"]
+zonePosition = Vector2i(-1, 2)
+heightMapImage = ExtResource("20_smcwc")
+splatmapsImage = Array[Image]([ExtResource("22_fjkfy")])
+snowImage = ExtResource("21_uiwfl")
+
+[sub_resource type="ZoneResource" id="ZoneResource_3xyx2"]
+zonePosition = Vector2i(0, 2)
+heightMapImage = ExtResource("23_2rn4g")
+splatmapsImage = Array[Image]([ExtResource("25_gtv62")])
+snowImage = ExtResource("24_oataq")
+
+[sub_resource type="ZoneResource" id="ZoneResource_7dbf8"]
+zonePosition = Vector2i(0, 5)
+heightMapImage = ExtResource("26_msim1")
+splatmapsImage = Array[Image]([ExtResource("28_j2iyk")])
+snowImage = ExtResource("27_4sify")
+
+[sub_resource type="ZoneResource" id="ZoneResource_ixhbk"]
+zonePosition = Vector2i(1, 5)
+heightMapImage = ExtResource("29_cn8kw")
+splatmapsImage = Array[Image]([ExtResource("31_djy5n")])
+snowImage = ExtResource("30_0o85a")
+
 [sub_resource type="ZonesResource" id="ZonesResource_4bl2j"]
-zones = Array[ZoneResource]([SubResource("ZoneResource_gxcqx"), SubResource("ZoneResource_qc08u"), SubResource("ZoneResource_u6ys3"), SubResource("ZoneResource_5lqci")])
-
-[sub_resource type="Resource" id="Resource_epani"]
-resource_name = "Grass above beach"
-script = ExtResource("21_iqs28")
-label = "Grass above beach"
-texture_index = 1
-min_height = 3.0
-
-[sub_resource type="Resource" id="Resource_oa0q5"]
-resource_name = "Rock on steep slopes"
-script = ExtResource("21_iqs28")
-label = "Rock on steep slopes"
-texture_index = 2
-min_slope = 35.0
-slope_blend = 8.0
+zones = Array[ZoneResource]([SubResource("ZoneResource_gxcqx"), SubResource("ZoneResource_qc08u"), SubResource("ZoneResource_u6ys3"), SubResource("ZoneResource_5lqci"), SubResource("ZoneResource_fm2fw"), SubResource("ZoneResource_3xyx2"), SubResource("ZoneResource_7dbf8"), SubResource("ZoneResource_ixhbk")])
 
 [node name="World" type="Node3D" unique_id=1685061335]
 
@@ -83,20 +100,20 @@ slope_blend = 8.0
 
 [node name="WorldEnvironment" parent="Env" unique_id=1485077382 node_paths=PackedStringArray("astro", "moon") instance=ExtResource("1_6kb8b")]
 environment = ExtResource("2_vwx1o")
-time = 21.853333333303638
-target_time = 14.933340333235341
+time = 20.146666666566905
+target_time = 13.22667366649838
 day_length = 30.0
 astro = NodePath("../Sun")
 moon = NodePath("../Moon")
 
 [node name="Sun" type="DirectionalLight3D" parent="Env" unique_id=1578121514]
-transform = Transform3D(1, 0, 0, 0, -0.5328763, -0.8461933, 0, 0.8461933, -0.5328763, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.8461934, -0.5328762, 0, 0.5328762, -0.8461934, 0, 0, 0)
 visible = false
 light_energy = 0.0
 shadow_enabled = true
 
 [node name="Moon" type="DirectionalLight3D" parent="Env" unique_id=1824494332]
-transform = Transform3D(1, 0, 0, 0, 0.53287643, 0.8461933, 0, -0.8461933, 0.53287643, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.8461933, 0.53287643, 0, -0.53287643, 0.8461933, 0, 0, 0)
 light_color = Color(0.306508, 0.43705, 0.740116, 1)
 light_energy = 0.1
 
@@ -114,16 +131,9 @@ metadata/_edit_lock_ = true
 [node name="TerraBrush" type="TerraBrush" parent="." unique_id=735272273]
 dataPath = "res://scenes/world/world/World"
 textureSets = SubResource("TextureSetsResource_5c8le")
-slopeTextureIndex = 2
-snowDefinition = SubResource("SnowResource_h20oo")
+heightBlendFactor = 50.73
 terrainZones = SubResource("ZonesResource_4bl2j")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = false
-
-[node name="TerrainAutoPaint" type="Node" parent="TerraBrush" unique_id=1686384499 node_paths=PackedStringArray("terrabrush")]
-script = ExtResource("20_4bgtk")
-terrabrush = NodePath("..")
-rules = Array[ExtResource("21_iqs28")]([SubResource("Resource_epani"), SubResource("Resource_oa0q5")])
-metadata/_custom_type_script = "uid://b8o1cls6d4uwg"
+metadata/_edit_lock_ = true
 
 [editable path="Water/Water"]

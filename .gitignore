@@ -6,3 +6,5 @@
 addons/terrabrush/bin/~*
 # TerrainAutoPaint per-bake splatmap backups (git history keeps old versions)
 autopaint_backup/
+# Local engine overrides (used for benchmarking)
+override.cfg

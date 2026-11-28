@@ -269,12 +269,15 @@ void fragment() {
 	float ripple_mask = clamp( fma( edge_mask, edge_blend, player_effect_mask), 0.0, 1.0);
 
 	// Calculate Fragment Depth
+	// (Kept in a local instead of writing DEPTH: it's the same value the GPU
+	// already has, and writing DEPTH disables early depth testing, so the whole
+	// water shader would run even for water hidden under the terrain.)
 	vec4 clip_pos = PROJECTION_MATRIX * vec4(VERTEX, 1.0);
 	clip_pos.xyz /= clip_pos.w;
-	DEPTH = clip_pos.z;
+	float frag_depth = clip_pos.z;
 	// Refract UV
 	vec2 refracted_uv = SCREEN_UV;
-	refract_uv(refracted_uv, NORMAL_MAP, sqrt(DEPTH) * relative_depth);
+	refract_uv(refracted_uv, NORMAL_MAP, sqrt(frag_depth) * relative_depth);
 
 	vec3 screen;
 	float depth_blend;
