@@ -19,12 +19,12 @@ point_count = 3
 properties/0/path = NodePath(".:state")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-properties/1/path = NodePath("RotationFixer/BobberAnchor/Bobber:position")
+properties/1/path = NodePath(".:sync_bobber_position")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 properties/2/path = NodePath("RotationFixer/BobberAnchor/CastAnchor:position")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
 
 [node name="FishingPole" type="Node3D"]
 script = ExtResource("1_xhvsk")

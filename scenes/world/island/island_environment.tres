@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=3 format=3 uid="uid://cxvofubv6lnq8"]
+[gd_resource type="Environment" format=3 uid="uid://cxvofubv6lnq8"]
 
 [ext_resource type="Material" uid="uid://c3kht1rjqq5hb" path="res://scenes/enviroment/world/world_environment.tres" id="1_20bqk"]
 

@@ -13,6 +13,11 @@ func _ready():
 @rpc("any_peer", "call_local", "reliable", 1)
 func _add_message(message_data: Dictionary):
 	var message : Message = Message.deserialize(message_data)
+	# Only the server may attribute a message to someone else (e.g. "X has joined").
+	# Everyone else's messages are stamped with their real peer id.
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id != 1:
+		message.from = sender_id
 	Signals.AddMessageToBox.emit(message)
 	
 func add_message(message : Message) -> void:

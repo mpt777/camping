@@ -13,6 +13,8 @@ func _ready():
 	
 	if DisplayServer.get_name() == "headless":
 		Multiplayer.is_headless = true
+		# No vsync in headless mode: without a cap the server spins a full CPU core.
+		Engine.max_fps = 60
 		print("Automatically starting dedicated server")
 		host_multiplayer.call_deferred()
 	
@@ -45,11 +47,22 @@ func connect_multiplayer(origin : String):
 	
 # ======================================
 # Player Management
+## Cleanly leave the current session (host or client) and return to the main menu.
+func leave_game() -> void:
+	var peer := multiplayer.multiplayer_peer
+	if peer and not peer is OfflineMultiplayerPeer:
+		peer.close()
+	multiplayer.multiplayer_peer = null
+	Game.players.clear()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	Signals.emit_signal("ChangeScene", "main_menu")
+
+
 func _on_player_connected(id: int):
-	var uid = multiplayer.get_unique_id() 
+	var uid = multiplayer.get_unique_id()
 	Signals.emit_signal("AddPlayer", id)
 	if uid in Game.players:
-		_register_player.rpc_id(id, {"player": Game.players[uid].serialize(), "id": uid})
+		_register_player.rpc_id(id, Game.players[uid].serialize())
 		
 func _on_player_disconnected(id):
 	Signals.emit_signal("RemovePlayer", id)
@@ -66,8 +79,10 @@ func _on_player_disconnected(id):
 		
 		
 @rpc("any_peer", "reliable")
-func _register_player(new_player_info: Dictionary):
-	self.register_player(PlayerData.deserialize(new_player_info["player"]), new_player_info["id"])
+func _register_player(player_info: Dictionary):
+	# Use the real sender id, never an id from the payload, so a peer can only register itself.
+	var sender_id := multiplayer.get_remote_sender_id()
+	self.register_player(PlayerData.deserialize(player_info), sender_id)
 	
 func register_player(player_data : PlayerData, id: int) -> void:
 	Game.players[id] = player_data

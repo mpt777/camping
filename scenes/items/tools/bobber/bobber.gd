@@ -40,5 +40,4 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		return
 	var layer = body.get_collision_layer()
 	if layer & 1:
-		print("hit!")
 		self.HitWorld.emit()

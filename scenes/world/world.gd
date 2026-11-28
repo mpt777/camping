@@ -32,12 +32,12 @@ func _ready():
 		add_player(1)
 
 func _exit_tree():
-	if not multiplayer.has_multiplayer_peer():
-		return
-	if not multiplayer.is_server():
-		return
-	Signals.disconnect("AddPlayer", add_player)
-	Signals.disconnect("RemovePlayer", del_player)
+	# Check the connections themselves: after leaving, the peer is Offline and
+	# is_server() returns true even on a client that never connected these.
+	if Signals.AddPlayer.is_connected(add_player):
+		Signals.AddPlayer.disconnect(add_player)
+	if Signals.RemovePlayer.is_connected(del_player):
+		Signals.RemovePlayer.disconnect(del_player)
 	#multiplayer.peer_connected.disconnect(add_player)
 	#multiplayer.peer_disconnected.disconnect(del_player)
 

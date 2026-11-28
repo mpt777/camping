@@ -15,4 +15,3 @@ func _add_projectile(node) -> void:
 	
 func _on_multiplayer_spawner_spawned(node: Node) -> void:
 	node.set_multiplayer_authority(get_parent().name.to_int())
-	print(multiplayer.get_unique_id() , " spawned ", node)

@@ -26,7 +26,6 @@ func add_item(node : Node) -> void:
 	if !self.is_multiplayer_authority():
 		return
 	self.clear()
-	print("Add Item ",self.player.player)
 	node.set_multiplayer_authority(self.player.player)
 	n_container.add_child(node, true)
 	if node is Item:

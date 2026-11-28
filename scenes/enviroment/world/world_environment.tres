@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=13 format=3 uid="uid://c3kht1rjqq5hb"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3kht1rjqq5hb"]
 
 [ext_resource type="Shader" uid="uid://d1x7pn5iwhuur" path="res://scenes/enviroment/world/style_sky.gdshader" id="1_fe3y3"]
 [ext_resource type="Texture2D" uid="uid://bq38u3a8dwypo" path="res://scenes/enviroment/world/circle.png" id="2_o0w5c"]
@@ -14,33 +14,33 @@ noise = SubResource("FastNoiseLite_o0w5c")
 noise_type = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vfdcj"]
-seamless = true
 noise = SubResource("FastNoiseLite_5q8o3")
+seamless = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_xd5kt"]
 noise_type = 3
 frequency = 0.0071
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2756g"]
-seamless = true
 noise = SubResource("FastNoiseLite_xd5kt")
+seamless = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_vfdcj"]
 frequency = 0.0124
 fractal_octaves = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xd5kt"]
-seamless = true
 noise = SubResource("FastNoiseLite_vfdcj")
+seamless = true
 
 [resource]
 shader = ExtResource("1_fe3y3")
-shader_parameter/time_of_day = 0.0383336
+shader_parameter/time_of_day = 0.27222222222222275
 shader_parameter/sunrise_start = 0.1
 shader_parameter/day_start = 0.3
 shader_parameter/sunset_start = 0.6
 shader_parameter/night_start = 0.8
-shader_parameter/SUN_DIRECTION = Vector3(0, -0.971134, 0.238535)
+shader_parameter/SUN_DIRECTION = Vector3(0, 0.13917312, 0.9902681)
 shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_2756g")
 shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_vfdcj")
 shader_parameter/cloud_curves = SubResource("NoiseTexture2D_eqgtx")

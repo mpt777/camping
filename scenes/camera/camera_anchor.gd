@@ -52,4 +52,11 @@ func _rotate_camera(sens_mod: float = 1.0) -> void:
 		rotation.y -= look_dir.x * 1 * sens_mod
 
 func _physics_process(delta: float) -> void:
-	self.n_camera.position = lerp(self.n_camera.position, self.n_position.position, delta * self.camera_easing)
+	var target : Vector3 = self.n_position.position
+	# When something blocks the spring arm, snap in right away so the camera never
+	# sits inside geometry; only ease when moving outward or zooming freely.
+	var blocked := self.n_spring.get_hit_length() < self.n_spring.spring_length - 0.01
+	if blocked and target.length() < self.n_camera.position.length():
+		self.n_camera.position = target
+	else:
+		self.n_camera.position = lerp(self.n_camera.position, target, delta * self.camera_easing)

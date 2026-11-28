@@ -77,7 +77,6 @@ func render() -> void:
 	
 #@rpc("any_peer", "call_local", "reliable", 2)
 func update():
-	print("Update")
 	self.hotbar.clear()
 	self.render()
 	

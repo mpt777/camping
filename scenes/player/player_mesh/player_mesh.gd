@@ -76,9 +76,6 @@ func _blend_animation(animation: Enums.ANIMATION, strength: float = 1.0):
 		final_val,
 		0.8
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tween.tween_callback(func():
-		print("COMPLETE")
-	)
 
 
 @rpc("call_local", "any_peer", "unreliable", 2)
@@ -92,7 +89,6 @@ func animate_to(animation: Enums.ANIMATION, strength : float = 1.0):
 		return
 	if animation == self.current_animation:
 		return
-	print("----------------------------------------------")
 	sync_animation.rpc(animation, strength)  # Broadcast to all
 	#print("-----------------------", self.name, "owner:", get_multiplayer_authority(), "animation:", animation)
 

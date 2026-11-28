@@ -12,6 +12,18 @@ var BALLOON = preload("res://ui/dialog/balloon.tscn")
 		##$PlayerInput.set_multiplayer_authority(id)
 		#$PlayerInput.set_multiplayer_authority(id)
 
+# Networked transform. The authority writes these every physics frame; the
+# ServerSynchronizer sends them at 20Hz and remote peers smooth toward them.
+const INTERP_SPEED := 15.0
+const SNAP_DISTANCE := 5.0
+var _has_remote_sync := false
+@export var sync_position := Vector3.ZERO :
+	set(value):
+		sync_position = value
+		if not is_multiplayer_authority():
+			_has_remote_sync = true
+@export var sync_mesh_rotation := Vector3.ZERO
+
 # Player synchronized input.
 @onready var n_label = $Label3D
 @onready var ui: CanvasLayer = $UI
@@ -124,7 +136,23 @@ func _physics_process(delta: float) -> void:
 	for child in self.inputs.get_children():
 		if child.active:
 			child.physics_process(delta)
-	
+
+	if is_multiplayer_authority():
+		self.sync_position = self.position
+		self.sync_mesh_rotation = self.player_mesh.rotation
+	elif _has_remote_sync:
+		self._interpolate_remote(delta)
+
+func _interpolate_remote(delta: float) -> void:
+	if self.position.distance_to(self.sync_position) > SNAP_DISTANCE:
+		self.position = self.sync_position
+	else:
+		var weight := 1.0 - exp(-INTERP_SPEED * delta)
+		self.position = self.position.lerp(self.sync_position, weight)
+		self.player_mesh.rotation.y = lerp_angle(self.player_mesh.rotation.y, self.sync_mesh_rotation.y, weight)
+	self.player_mesh.rotation.x = self.sync_mesh_rotation.x
+	self.player_mesh.rotation.z = self.sync_mesh_rotation.z
+
 ###################################################	
 # Minigame
 	

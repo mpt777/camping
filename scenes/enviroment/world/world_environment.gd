@@ -49,9 +49,7 @@ const NIGHT2_ANGLE  = -270.0 # loops back to -90
 @onready var shader: ShaderMaterial = null
 
 func _ready() -> void:
-	if self.multiplayer.has_multiplayer_peer() and self.multiplayer.is_server():
-		multiplayer.peer_connected.connect(_on_player_connected)
-	
+	# target_time is replicated by the MultiplayerSynchronizer child (on spawn + every 1s).
 	shader = environment.sky.sky_material
 	if shader:
 		shader.set_shader_parameter("sunrise_start", sunrise_start)
@@ -61,14 +59,6 @@ func _ready() -> void:
 	render()
 	
 	
-func _on_player_connected(id : int):
-	update_target_time.rpc_id(id, self.target_time)
-	
-	
-@rpc("authority", "call_local", "unreliable")
-func update_target_time(p_target_time : float):
-	target_time = p_target_time
-	
 func _physics_process(delta: float) -> void:
 	if is_paused:
 		return
@@ -77,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	
 	#Server Time
 	var is_server = multiplayer.is_server()
-	if is_server and target_time:
+	if is_server:
 		target_time = fmod(target_time + local_increment, 24.0)
 	
 	if not is_server and old_target_time != target_time:

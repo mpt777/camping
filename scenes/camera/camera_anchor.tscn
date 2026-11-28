@@ -9,7 +9,7 @@ radius = 1.0
 script = ExtResource("1_ynye0")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="."]
-collision_mask = 16
+collision_mask = 17
 shape = SubResource("SphereShape3D_dovo2")
 spring_length = 0.0
 

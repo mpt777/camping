@@ -28,6 +28,11 @@ var cast_curve_driver : Utils.CurveMap3DMove
 
 @export var bobber_distance : float = 0
 
+# Bobber position in WORLD space, written by the authority while the bobber is out.
+# (Syncing Bobber:position directly breaks because its meaning flips between
+# local and global whenever top_level changes.)
+@export var sync_bobber_position := Vector3.ZERO
+
 
 var is_held = false
 var is_held_old = false
@@ -87,7 +92,6 @@ func exit_hand() -> void:
 	
 func on_ready() -> void:
 	var auth = Utils.parents(self).filter(func (x): return x is Player)[0].player
-	print("Parent Tree", auth)
 	self.set_multiplayer_authority(auth)
 	
 	if self.is_multiplayer_authority():
@@ -125,7 +129,8 @@ func update_from_state():
 func _physics_process(delta: float) -> void:
 	if (!is_multiplayer_authority()):
 		self.update_from_state()
-		
+		self.apply_synced_bobber()
+
 	self.animate()
 	self.draw_line()
 	
@@ -140,7 +145,17 @@ func _physics_process(delta: float) -> void:
 	
 	self.advance_state(delta)
 	self.is_held_old = self.is_held
-	
+
+	if self.bobber.top_level:
+		self.sync_bobber_position = self.bobber.global_position
+
+# Remote peers only: place the bobber from the synced world position.
+func apply_synced_bobber() -> void:
+	if self.bobber.top_level:
+		self.bobber.global_position = self.sync_bobber_position
+	else:
+		self.bobber.position = Vector3.ZERO
+
 func animate() -> void:
 	if self.state == states.TARGET:
 		self.cast_anchor.visible = true
