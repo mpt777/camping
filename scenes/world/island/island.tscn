@@ -57,7 +57,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, -0.238536, 0.971134, 0, -0.971134, -0.238536, 0, 0, 0)
 light_color = Color(0.306508, 0.43705, 0.740116, 1)
 light_energy = 0.1
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="Trees" type="Node3D" parent="."]
 

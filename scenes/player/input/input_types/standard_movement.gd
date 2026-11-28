@@ -10,6 +10,9 @@ const JUMP_VELOCITY = 10
 @export var FRICTION := 0.5
 @export var rotation_speed := 10
 
+const FALL_ANIM_DELAY := 0.2 # seconds airborne before switching to the falling animation
+var air_time := 0.0
+
 @export var jumping := false
 @export var direction := Vector2()
 
@@ -47,6 +50,9 @@ func physics_process(delta):
 		
 	if not body.is_on_floor():
 		body.velocity.y -= gravity * delta
+		air_time += delta
+	else:
+		air_time = 0.0
 
 	if jumping:
 		body.velocity.y = JUMP_VELOCITY
@@ -92,5 +98,7 @@ func animate():
 				body.player_mesh.animate_to(Enums.ANIMATION.WALK)
 			else:
 				body.player_mesh.animate_to(Enums.ANIMATION.IDLE)
-		else:
+		elif air_time > FALL_ANIM_DELAY:
+			# Brief airtime (bumps, stepping off small ledges) keeps the current
+			# animation instead of flickering to FALLING.
 			body.player_mesh.animate_to(Enums.ANIMATION.FALLING)

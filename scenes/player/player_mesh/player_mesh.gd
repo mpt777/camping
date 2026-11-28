@@ -10,6 +10,12 @@ var current_animation : Enums.ANIMATION
 var tween : Tween
 var active_slot_is_root := true
 
+# Animation state replicated by the Player's ServerSynchronizer ("on change", so
+# reliable and included in the spawn state). The authority writes these; remote
+# peers blend toward them in _physics_process.
+@export var synced_animation : Enums.ANIMATION = Enums.ANIMATION.IDLE
+@export var synced_strength : float = 1.0
+
 
 #class AnimationDirection
 
@@ -38,10 +44,11 @@ func initialize_hotbar():
 	
 	
 func _physics_process(_delta: float) -> void:
-	return
-	#if self.tree.get("parameters/BlendAmount/blend_amount"):
-		#print(self.tree.get("parameters/BlendAmount/blend_amount"))
-	
+	if is_multiplayer_authority() or not self.avatar_data:
+		return
+	if self.synced_animation != self.current_animation:
+		self._blend_animation(self.synced_animation, self.synced_strength)
+
 
 func _blend_animation(animation: Enums.ANIMATION, strength: float = 1.0):
 	if animation == self.current_animation:
@@ -78,21 +85,14 @@ func _blend_animation(animation: Enums.ANIMATION, strength: float = 1.0):
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
 
-@rpc("call_local", "any_peer", "unreliable", 2)
-func sync_animation(animation: Enums.ANIMATION, strength : float = 1.0):
-	if get_multiplayer_authority() == multiplayer.get_remote_sender_id():
-		#print("SYNC ANIM", self.name, "owner:", get_multiplayer_authority(), "sender:", multiplayer.get_remote_sender_id(), "animation:", animation, "instance:", multiplayer.get_unique_id())
-		_blend_animation(animation, strength)
-	
 func animate_to(animation: Enums.ANIMATION, strength : float = 1.0):
 	if !is_multiplayer_authority():
 		return
 	if animation == self.current_animation:
 		return
-	sync_animation.rpc(animation, strength)  # Broadcast to all
-	#print("-----------------------", self.name, "owner:", get_multiplayer_authority(), "animation:", animation)
-
-		#print("HERE", " ", multiplayer.get_unique_id())
+	self.synced_animation = animation
+	self.synced_strength = strength
+	_blend_animation(animation, strength)
 
 
 func walk():

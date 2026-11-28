@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://qm5o8j3td066"]
+
+[ext_resource type="PackedScene" uid="uid://byi8suase6m5k" path="res://scenes/enviroment/world/world_environment.tscn" id="1_6kb8b"]
+[ext_resource type="Environment" uid="uid://cxvofubv6lnq8" path="res://scenes/world/island/island_environment.tres" id="2_vwx1o"]
+[ext_resource type="PackedScene" uid="uid://bikwxeiuux2nc" path="res://scenes/decorations/water.tscn" id="3_gxcqx"]
+[ext_resource type="PackedScene" uid="uid://ca4q7a6ang8yv" path="res://scenes/ocean/ocean.tscn" id="4_4bl2j"]
+[ext_resource type="Texture2D" uid="uid://b0gkdy1ravbe" path="res://materials/sand_albedo.png" id="5_fjk63"]
+[ext_resource type="Image" uid="uid://d1k50fxwceyl5" path="res://scenes/world/world/World/Heightmap_0_0.res" id="5_vwx1o"]
+[ext_resource type="Texture2D" uid="uid://b818a1ye15buv" path="res://materials/forest_grass_albedo.png" id="6_5s18v"]
+[ext_resource type="Image" uid="uid://bfk3xg660jdv7" path="res://scenes/world/world/World/Splatmap_0_0_0.res" id="7_5c8le"]
+[ext_resource type="Texture2D" uid="uid://6vvg44efacwl" path="res://materials/rock_ground_albedo.png" id="7_8rh2a"]
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_fjk63"]
+albedoTexture = ExtResource("5_fjk63")
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_4bl2j"]
+albedoTexture = ExtResource("6_5s18v")
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_5c8le"]
+albedoTexture = ExtResource("7_8rh2a")
+
+[sub_resource type="TextureSetsResource" id="TextureSetsResource_5c8le"]
+textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_fjk63"), SubResource("TextureSetResource_4bl2j"), SubResource("TextureSetResource_5c8le")])
+
+[sub_resource type="ZoneResource" id="ZoneResource_gxcqx"]
+heightMapImage = ExtResource("5_vwx1o")
+splatmapsImage = Array[Image]([ExtResource("7_5c8le")])
+
+[sub_resource type="ZonesResource" id="ZonesResource_4bl2j"]
+zones = Array[ZoneResource]([SubResource("ZoneResource_gxcqx")])
+
+[node name="World" type="Node3D" unique_id=1685061335]
+
+[node name="Env" type="Node3D" parent="." unique_id=1572372019]
+
+[node name="WorldEnvironment" parent="Env" unique_id=1485077382 node_paths=PackedStringArray("astro", "moon") instance=ExtResource("1_6kb8b")]
+environment = ExtResource("2_vwx1o")
+time = 1.6800069999309952
+target_time = 1.6800069999309952
+is_paused = true
+day_length = 30.0
+astro = NodePath("../Sun")
+moon = NodePath("../Moon")
+
+[node name="Sun" type="DirectionalLight3D" parent="Env" unique_id=1578121514]
+transform = Transform3D(1, 0, 0, 0, 0.42578098, -0.9048264, 0, 0.9048264, 0.42578098, 0, 0, 0)
+visible = false
+light_energy = 0.0
+shadow_enabled = true
+
+[node name="Moon" type="DirectionalLight3D" parent="Env" unique_id=1824494332]
+transform = Transform3D(1, 0, 0, 0, -0.4257813, 0.90482646, 0, -0.90482646, -0.4257813, 0, 0, 0)
+light_color = Color(0.306508, 0.43705, 0.740116, 1)
+light_energy = 0.1
+shadow_enabled = false
+
+[node name="Water" type="Node3D" parent="." unique_id=730104980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Water" parent="Water" unique_id=357857486 instance=ExtResource("3_gxcqx")]
+metadata/_edit_lock_ = true
+
+[node name="Ocean" parent="Water" unique_id=255174496 instance=ExtResource("4_4bl2j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+radius = 3
+metadata/_edit_lock_ = true
+
+[node name="TerraBrush" type="TerraBrush" parent="." unique_id=735272273]
+dataPath = "res://scenes/world/world/World"
+textureSets = SubResource("TextureSetsResource_5c8le")
+slopeTexturing = true
+slopeTextureThreshold = 1.0
+terrainZones = SubResource("ZonesResource_4bl2j")
+physics_interpolation_mode = 2
+metadata/_edit_lock_ = true
+
+[editable path="Water/Water"]

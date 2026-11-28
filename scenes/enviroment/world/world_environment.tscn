@@ -5,6 +5,8 @@
 
 [sub_resource type="Sky" id="Sky_ajfo0"]
 sky_material = ExtResource("1_u46sn")
+radiance_size = 3
+process_mode = 3
 
 [sub_resource type="Environment" id="Environment_qt50p"]
 background_mode = 2

@@ -4,6 +4,8 @@
 
 [sub_resource type="Sky" id="Sky_ajfo0"]
 sky_material = ExtResource("1_20bqk")
+radiance_size = 3
+process_mode = 3
 
 [resource]
 background_mode = 2
@@ -14,7 +16,6 @@ ambient_light_sky_contribution = 0.5
 reflected_light_source = 2
 tonemap_mode = 3
 ssao_enabled = true
-ssil_enabled = true
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.80673, 0.815106, 0.942576, 1)

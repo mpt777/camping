@@ -1,22 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://efwjm4hfeqf2"]
+[gd_scene format=3 uid="uid://efwjm4hfeqf2"]
 
 [ext_resource type="Script" uid="uid://b3y1iglb6wiyx" path="res://scenes/world/world.gd" id="1_dphjl"]
 [ext_resource type="Script" uid="uid://cgikxkba3ewwc" path="res://scenes/world/player_spawner.gd" id="3_1fp7r"]
-[ext_resource type="PackedScene" uid="uid://dq6nk182a46tr" path="res://scenes/world/island/island.tscn" id="3_6m72w"]
+[ext_resource type="PackedScene" uid="uid://qm5o8j3td066" path="res://scenes/world/world/world.tscn" id="3_6m72w"]
 
-[node name="World" type="Node3D"]
+[node name="World" type="Node3D" unique_id=1541990552]
 script = ExtResource("1_dphjl")
 
-[node name="Players" type="Node3D" parent="."]
+[node name="Players" type="Node3D" parent="." unique_id=1586090310]
 
-[node name="Players" type="Node3D" parent="Players"]
+[node name="Players" type="Node3D" parent="Players" unique_id=559259819]
 
-[node name="PlayerSpawn" type="Marker3D" parent="Players"]
+[node name="PlayerSpawn" type="Marker3D" parent="Players" unique_id=1892641611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.70214, 15.4713, 0.972187)
 
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Players"]
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Players" unique_id=638407418]
 _spawnable_scenes = PackedStringArray("uid://cux010vskivqr")
 spawn_path = NodePath("../Players")
 script = ExtResource("3_1fp7r")
 
-[node name="Island" parent="." instance=ExtResource("3_6m72w")]
+[node name="World" parent="." unique_id=1685061335 instance=ExtResource("3_6m72w")]
