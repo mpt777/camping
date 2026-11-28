@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://bw34gqoxhebja" path="res://assets/blender/decorations/Tree/Tree.tscn" id="6_7g65i"]
 [ext_resource type="PackedScene" uid="uid://danrhd6yvhfmw" path="res://assets/blender/decorations/Rock/Rock.tscn" id="7_dx0ai"]
 [ext_resource type="PackedScene" uid="uid://bikwxeiuux2nc" path="res://scenes/decorations/water.tscn" id="8_dt6y0"]
-[ext_resource type="PackedScene" uid="uid://ca4q7a6ang8yv" path="res://scenes/ocean/ocean.tscn" id="9_kmhas"]
 [ext_resource type="PackedScene" uid="uid://j6nkub5hkfgb" path="res://scenes/items/buoy/buoy.tscn" id="10_6lbgk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0nb2x"]
@@ -215,11 +214,6 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Water" parent="Water" unique_id=1921876907 instance=ExtResource("8_dt6y0")]
-metadata/_edit_lock_ = true
-
-[node name="Ocean" parent="Water" unique_id=1654618469 instance=ExtResource("9_kmhas")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-radius = 3
 metadata/_edit_lock_ = true
 
 [node name="Buoy" parent="Water" unique_id=1958695575 instance=ExtResource("10_6lbgk")]

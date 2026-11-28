@@ -81,11 +81,44 @@ uniform sampler2D depth_texture: hint_depth_texture, filter_linear_mipmap, repea
 
 varying vec3 global_position;
 
-group_uniforms NewDisplacement;
-uniform sampler2D wave;
-uniform float noise_scale = 10.0;
-uniform float wave_speed = 2.0;
-uniform float height_scale = 0.15;
+group_uniforms waves;
+// Sum of 4 Gerstner waves. Each: (direction.x, direction.y, steepness 0..1, wavelength m).
+// Steepness controls how sharp the crests are; amplitude = steepness * wavelength / 2pi.
+// water.gd reads these same values so buoyancy matches what you see.
+uniform vec4 wave_a = vec4(1.0, 0.35, 0.22, 38.0);
+uniform vec4 wave_b = vec4(0.55, 1.0, 0.18, 23.0);
+uniform vec4 wave_c = vec4(-0.45, 0.9, 0.16, 13.0);
+uniform vec4 wave_d = vec4(0.85, -0.55, 0.12, 7.0);
+// Overall wave size (scales every wave's steepness).
+uniform float wave_height : hint_range(0.0, 2.0, 0.01) = 0.45;
+uniform float wave_time_scale : hint_range(0.0, 3.0, 0.01) = 0.8;
+// LOD: geometry waves fade out with distance from the Water LOD center (which
+// follows the camera). Keep wave_fade_end below half the level-0 width minus
+// the snap step, so the coarser rings are flat and seams can't crack. Past
+// that, the waves are still drawn as per-pixel normals out to the horizon.
+uniform float wave_fade_start = 72.0;
+uniform float wave_fade_end = 96.0;
+// Per-pixel wave normals fade out once a wave is this many wavelengths away,
+// so small waves don't shimmer in the distance.
+uniform float wave_normal_fade_wavelengths = 25.0;
+
+varying vec2 rest_xz;
+
+// Adds one Gerstner wave at rest position p. Returns displacement; accumulates
+// the surface tangent (d/dx) and binormal (d/dz). `lod` scales the wave (0..1).
+vec3 gerstner(vec4 w, vec2 p, float t, float lod, inout vec3 tangent, inout vec3 binormal) {
+	float steep = w.z * wave_height * lod;
+	float k = 6.28318530718 / w.w;
+	float c = sqrt(9.8 / k);
+	vec2 d = normalize(w.xy);
+	float f = k * (dot(d, p) - c * t);
+	float a = steep / k;
+	float sf = sin(f);
+	float cf = cos(f);
+	tangent += vec3(-d.x * d.x * steep * sf, d.x * steep * cf, -d.x * d.y * steep * sf);
+	binormal += vec3(-d.x * d.y * steep * sf, d.y * steep * cf, -d.y * d.y * steep * sf);
+	return vec3(d.x * a * cf, a * sf, d.y * a * cf);
+}
 
 #ifdef CAUSTICS
 // Permutation polynomial hash credit Stefan Gustavson
@@ -201,9 +234,21 @@ bool in_bounds(vec2 uv) {
 
 void vertex() {
 	global_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float offset = texture(wave, global_position.xz / noise_scale + displacement_time * wave_speed).r;
-	VERTEX.y += offset * height_scale;
-	global_position.y += offset * height_scale;
+	rest_xz = global_position.xz;
+	vec2 from_center = abs(global_position.xz - NODE_POSITION_WORLD.xz);
+	float fade = 1.0 - smoothstep(wave_fade_start, wave_fade_end, max(from_center.x, from_center.y));
+	if (fade > 0.0) {
+		float t = displacement_time * wave_time_scale;
+		vec3 tan = vec3(1.0, 0.0, 0.0);
+		vec3 bin = vec3(0.0, 0.0, 1.0);
+		vec3 offset = gerstner(wave_a, rest_xz, t, 1.0, tan, bin)
+			+ gerstner(wave_b, rest_xz, t, 1.0, tan, bin)
+			+ gerstner(wave_c, rest_xz, t, 1.0, tan, bin)
+			+ gerstner(wave_d, rest_xz, t, 1.0, tan, bin);
+		offset *= fade;
+		VERTEX += (inverse(mat3(MODEL_MATRIX)) * offset);
+		global_position += offset;
+	}
 }
 
 //void vertex() {
@@ -225,6 +270,22 @@ void vertex() {
 
 
 void fragment() {
+	// Per-pixel Gerstner normal: waves shade correctly even on the flat far rings.
+	{
+		float t = displacement_time * wave_time_scale;
+		float dist = length(VERTEX);
+		vec3 tan = vec3(1.0, 0.0, 0.0);
+		vec3 bin = vec3(0.0, 0.0, 1.0);
+		float fw = wave_normal_fade_wavelengths;
+		gerstner(wave_a, rest_xz, t, 1.0 - smoothstep(wave_a.w * fw * 0.5, wave_a.w * fw, dist), tan, bin);
+		gerstner(wave_b, rest_xz, t, 1.0 - smoothstep(wave_b.w * fw * 0.5, wave_b.w * fw, dist), tan, bin);
+		gerstner(wave_c, rest_xz, t, 1.0 - smoothstep(wave_c.w * fw * 0.5, wave_c.w * fw, dist), tan, bin);
+		gerstner(wave_d, rest_xz, t, 1.0 - smoothstep(wave_d.w * fw * 0.5, wave_d.w * fw, dist), tan, bin);
+		vec3 n = normalize(cross(bin, tan));
+		NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+		TANGENT = normalize((VIEW_MATRIX * vec4(normalize(tan), 0.0)).xyz);
+		BINORMAL = normalize((VIEW_MATRIX * vec4(-normalize(bin), 0.0)).xyz); // same handedness as PlaneMesh
+	}
 	vec3 opposing_color = vec3(1.0) - absorption_color.rgb;
 	vec3 normalized_wind_direction = normalize(wind_direction);
 	float wind_intens_factor = fma(wind_intensity, 0.7, 0.3);

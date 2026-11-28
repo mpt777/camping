@@ -42,14 +42,6 @@ as_normal_map = true
 seamless_blend_skirt = 0.12
 bump_strength = 6.3
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1tpla"]
-noise_type = 2
-fractal_octaves = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bihc4"]
-noise = SubResource("FastNoiseLite_1tpla")
-seamless = true
-
 [resource]
 render_priority = 0
 shader = ExtResource("1_3a4ga")
@@ -90,7 +82,12 @@ shader_parameter/scroll_offset = Vector2(0.1, -0.3)
 shader_parameter/scale_offset = 0.5
 shader_parameter/normal_map_scale = Vector2(0.1, 0.1)
 shader_parameter/normal_map = SubResource("NoiseTexture2D_dowuo")
-shader_parameter/wave = SubResource("NoiseTexture2D_bihc4")
-shader_parameter/noise_scale = 1.0
-shader_parameter/wave_speed = 0.05
-shader_parameter/height_scale = 0.3
+shader_parameter/wave_a = Vector4(1, 0.35, 0.22, 38)
+shader_parameter/wave_b = Vector4(0.55, 1, 0.18, 23)
+shader_parameter/wave_c = Vector4(-0.45, 0.9, 0.16, 13)
+shader_parameter/wave_d = Vector4(0.85, -0.55, 0.12, 7)
+shader_parameter/wave_height = 0.1999999955296
+shader_parameter/wave_time_scale = 0.8
+shader_parameter/wave_fade_start = 72.0
+shader_parameter/wave_fade_end = 96.0
+shader_parameter/wave_normal_fade_wavelengths = 25.0

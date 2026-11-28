@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dsvmgit4i36vo"]
+[gd_scene load_steps=15 format=3 uid="uid://dsvmgit4i36vo"]
 
 [ext_resource type="Theme" uid="uid://c6pypmql4nntq" path="res://assets/theme/main_menu_theme.tres" id="1_ckgxk"]
 [ext_resource type="Script" uid="uid://bshhkj5nwrati" path="res://ui/menu/main_menu/main_menu.gd" id="1_g35j4"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://bw34gqoxhebja" path="res://assets/blender/decorations/Tree/Tree.tscn" id="7_m4l7j"]
 [ext_resource type="PackedScene" uid="uid://danrhd6yvhfmw" path="res://assets/blender/decorations/Rock/Rock.tscn" id="8_hw2um"]
 [ext_resource type="PackedScene" uid="uid://bikwxeiuux2nc" path="res://scenes/decorations/water.tscn" id="9_ik5it"]
-[ext_resource type="PackedScene" uid="uid://ca4q7a6ang8yv" path="res://scenes/ocean/ocean.tscn" id="10_m63mo"]
 [ext_resource type="PackedScene" uid="uid://j6nkub5hkfgb" path="res://scenes/items/buoy/buoy.tscn" id="11_eoqoy"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ayw4n"]
@@ -240,11 +239,6 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Water" parent="SubViewportContainer/SubViewport/Water" instance=ExtResource("9_ik5it")]
-metadata/_edit_lock_ = true
-
-[node name="Ocean" parent="SubViewportContainer/SubViewport/Water" instance=ExtResource("10_m63mo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-radius = 3
 metadata/_edit_lock_ = true
 
 [node name="Buoy" parent="SubViewportContainer/SubViewport/Water" instance=ExtResource("11_eoqoy")]
