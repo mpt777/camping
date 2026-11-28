@@ -35,12 +35,12 @@ seamless = true
 
 [resource]
 shader = ExtResource("1_fe3y3")
-shader_parameter/time_of_day = 0.466666958330542
+shader_parameter/time_of_day = 0.35833333333333334
 shader_parameter/sunrise_start = 0.1
 shader_parameter/day_start = 0.3
 shader_parameter/sunset_start = 0.6
 shader_parameter/night_start = 0.8
-shader_parameter/SUN_DIRECTION = Vector3(0, 0.978148, 0.2079099)
+shader_parameter/SUN_DIRECTION = Vector3(0, 0.62932044, 0.777146)
 shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_2756g")
 shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_vfdcj")
 shader_parameter/cloud_curves = SubResource("NoiseTexture2D_eqgtx")

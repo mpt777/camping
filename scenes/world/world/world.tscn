@@ -35,24 +35,22 @@ zones = Array[ZoneResource]([SubResource("ZoneResource_gxcqx")])
 
 [node name="WorldEnvironment" parent="Env" unique_id=1485077382 node_paths=PackedStringArray("astro", "moon") instance=ExtResource("1_6kb8b")]
 environment = ExtResource("2_vwx1o")
-time = 1.6800069999309952
-target_time = 1.6800069999309952
-is_paused = true
+time = 9.666666666666691
+target_time = 2.746673666597656
 day_length = 30.0
 astro = NodePath("../Sun")
 moon = NodePath("../Moon")
 
 [node name="Sun" type="DirectionalLight3D" parent="Env" unique_id=1578121514]
-transform = Transform3D(1, 0, 0, 0, 0.42578098, -0.9048264, 0, 0.9048264, 0.42578098, 0, 0, 0)
-visible = false
-light_energy = 0.0
+transform = Transform3D(1, 0, 0, 0, 0.5735765, 0.8191522, 0, -0.8191522, 0.5735765, 0, 0, 0)
+light_energy = 0.25
 shadow_enabled = true
 
 [node name="Moon" type="DirectionalLight3D" parent="Env" unique_id=1824494332]
-transform = Transform3D(1, 0, 0, 0, -0.4257813, 0.90482646, 0, -0.90482646, -0.4257813, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.57357657, -0.8191522, 0, 0.8191522, -0.57357657, 0, 0, 0)
+visible = false
 light_color = Color(0.306508, 0.43705, 0.740116, 1)
-light_energy = 0.1
-shadow_enabled = false
+light_energy = 0.0
 
 [node name="Water" type="Node3D" parent="." unique_id=730104980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -72,6 +70,6 @@ slopeTexturing = true
 slopeTextureThreshold = 1.0
 terrainZones = SubResource("ZonesResource_4bl2j")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = true
+metadata/_edit_lock_ = false
 
 [editable path="Water/Water"]

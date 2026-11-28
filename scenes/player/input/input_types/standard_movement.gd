@@ -56,6 +56,8 @@ func physics_process(delta):
 
 	if jumping:
 		body.velocity.y = JUMP_VELOCITY
+		# A real jump skips the fall-animation delay so it plays immediately.
+		air_time = FALL_ANIM_DELAY
 
 	# Reset jump state.
 	jumping = false
@@ -98,7 +100,7 @@ func animate():
 				body.player_mesh.animate_to(Enums.ANIMATION.WALK)
 			else:
 				body.player_mesh.animate_to(Enums.ANIMATION.IDLE)
-		elif air_time > FALL_ANIM_DELAY:
+		elif air_time >= FALL_ANIM_DELAY:
 			# Brief airtime (bumps, stepping off small ledges) keeps the current
 			# animation instead of flickering to FALLING.
 			body.player_mesh.animate_to(Enums.ANIMATION.FALLING)
